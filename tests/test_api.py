@@ -94,6 +94,7 @@ def test_search_flow(client: TestClient, slskd: respx.MockRouter) -> None:
     assert response.status_code == 201 and response.json() == {"id": "s1"}
     sent = json.loads(start.calls.last.request.content)
     assert sent["searchText"] == "ok computer"
+    assert sent["searchTimeout"] == 60_000 and sent["responseLimit"] == 1_000
     assert start.calls.last.request.headers["X-API-Key"] == "k" * 32
 
     slskd.get("/searches/s1").respond(
