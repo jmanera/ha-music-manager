@@ -15,6 +15,13 @@ from ha_music_manager.slskd_models import (
     UserTransfers,
 )
 
+# Results trickle in from the distributed network for a minute or more, and popular queries get
+# answers from thousands of peers. The UI shows results as they arrive, so a long search costs
+# nothing in perceived speed.
+SEARCH_TIMEOUT_MS = 60_000
+SEARCH_RESPONSE_LIMIT = 1_000
+SEARCH_FILE_LIMIT = 100_000
+
 
 class SlskdUnavailableError(Exception):
     """slskd is not running yet, or not answering."""
@@ -44,14 +51,14 @@ class SlskdClient:
         data = await self._request("GET", "/application")
         return ServerState.model_validate(data["server"])
 
-    async def start_search(self, text: str, timeout_ms: int = 15_000) -> Search:
+    async def start_search(self, text: str, timeout_ms: int = SEARCH_TIMEOUT_MS) -> Search:
         body = {
             "id": str(uuid.uuid4()),
             "searchText": text,
             "searchTimeout": timeout_ms,
             "filterResponses": True,
-            "responseLimit": 200,
-            "fileLimit": 20_000,
+            "responseLimit": SEARCH_RESPONSE_LIMIT,
+            "fileLimit": SEARCH_FILE_LIMIT,
         }
         return Search.model_validate(await self._request("POST", "/searches", json=body))
 

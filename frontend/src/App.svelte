@@ -7,7 +7,7 @@
   import { albumKey } from "./lib/format";
   import type { Album, DownloadGroup, SearchResult, Status } from "./lib/types";
 
-  const SEARCH_POLL_MS = 1200;
+  const SEARCH_POLL_MS = 2000; // a search can collect 1000 responses; regrouping them is not free
   const DOWNLOADS_POLL_MS = 2000;
   const STATUS_POLL_MS = 5000;
 

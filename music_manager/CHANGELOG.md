@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Searches from the UI now run for 60 seconds (was 15) and accept answers from up to 1000
+  users (was 200), so they find much more, closer to the desktop Soulseek clients.
+
 ## 0.2.2
 
 - Don't report slskd's expected startup warnings (no script shell, headless mode) as the reason
